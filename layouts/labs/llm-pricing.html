@@ -136,7 +136,7 @@
 <div class="llm-lab">
   <section aria-labelledby="llm-summary-title">
     <h2 id="llm-summary-title">Comparer les prix des API de modèles IA</h2>
-    <p>Ce comparateur rassemble {{ .Params.models }} modèles et leurs prix par million de tokens en entrée, en sortie et en cache lorsque ce tarif est publié. Les données tarifaires proviennent de {{ .Params.sources }} sources indexées, dont 12 relevés importés, et ont été mises à jour le {{ .Params.updated }}. La sélection comporte 98 entrées payantes et 13 gratuites auprès de 20 fournisseurs. Les benchmarks restent datés séparément ci-dessous.</p>
+    <p>Ce comparateur rassemble {{ .Params.models }} modèles et leurs prix par million de tokens en entrée, en sortie et en cache lorsque ce tarif est publié. Les données tarifaires proviennent de {{ .Params.sources }} sources indexées, dont 12 relevés importés, et ont été mises à jour le {{ .Params.updated }} par lecture directe des pages officielles. La sélection comporte 100 entrées payantes et 14 gratuites auprès de 20 fournisseurs. Les benchmarks restent datés séparément ci-dessous.</p>
     <p>Le calculateur estime un coût mensuel à partir des volumes de tokens. Les filtres permettent ensuite de comparer les fournisseurs, les abonnements, les nouveaux modèles, les retraits et les changements de prix.</p>
   </section>
   <div class="lab-meta">
@@ -167,7 +167,7 @@
 
     <p class="lab-legend"><span class="li"><i></i>Input $/1M</span><span class="lo"><i></i>Output $/1M</span>
     <em>· échelle logarithmique</em></p>
-    <p class="lab-tiers">Tier de performance d'après le LLM Stats Score relevé le 30/10/2026 : collecte de 434 modèles sur 15 pages, dont 28 sans score. <b>T1</b> Frontier ≥ 52 · <b>T2</b> Premium 48–51,9 · <b>T3</b> Balanced 40–47,9 · <b>T4</b> Economy &lt; 40. « — » : modèle spécialisé, accès restreint ou score non publié. Comparez les prix à l'intérieur d'un même tier.</p>
+    <p class="lab-tiers">Tier de performance d'après le LLM Stats Score relevé le 13/11/2026 : collecte de 448 modèles sur 15 pages, dont 31 sans score. <b>T1</b> Frontier ≥ 52 · <b>T2</b> Premium 48–51,9 · <b>T3</b> Balanced 40–47,9 · <b>T4</b> Economy &lt; 40. « — » : modèle spécialisé, accès restreint ou score non publié. Comparez les prix à l'intérieur d'un même tier.</p>
 
     <div class="lab-tblwrap">
     <table id="tbl">
@@ -234,6 +234,7 @@ const M=[
 ["Anthropic","Claude Haiku 5.5",0.1,0.5,0.01,"n","Nouveau le 07/10 — API claude-haiku-5-5, contexte 1M, sortie 128K, thinking adaptatif. Cache write 5 min $0.125/$0.625 et 1 h $0.20/$1.00 selon le palier d’entrée. Tarifs standard, pas une promotion [Anthropic] Grille : input $0.10 (≤100K) / $0.50 (>100K) ; output $0.50 (≤100K) / $2.50 (>100K) ; cache read $0.01 / $0.05. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
 ["Mistral AI","Voxtral Small",0.1,0.4,null,"n","Input texte $0.10/1M, output texte $0.40/1M ; audio $0.004/min, unité distincte confirmée sur la carte officielle le 23/10 [Mistral] Grille : input $0.10 ; output $0.40 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
 ["NVIDIA","Nemotron 3.5 Super VL",0.1,0.4,0.08,"n","Via OpenRouter, nvidia/nemotron-3.5-super-vl, route Crusoe BF16 : contexte 262 144 tokens. Route CoreWeave NVFP4 : 1 048 576 tokens, $0.15/$0.50/cache $0.02 ; conditions de routes distinctes, contrôlées le 26/10, sans date de modification publiée. Pas un tarif direct NVIDIA ni une hausse générale ; une seule ligne API [OpenRouter]"],
+["Meta", "Muse Ember", 0.1, 0.5, 0.004, "n", "Nouveau en novembre 2026, API muse-ember-1.0, contexte 1M. Au-delà de 200K : $0.30/$1.50, cache $0.012. Date exacte absente de la fiche officielle [Meta, OpenRouter]"],
 ["Alibaba","Qwen3.8-Flash (Global)",0.113,0.382,0.014,"n","Nouveau — contexte 1M ; International $0.15/$0.47, cache $0.016 [Alibaba]"],
 ["Alibaba","Qwen3.8-Omni-Flash (Global)",0.113,0.382,0.014,"n","Multimodal spécialisé ; tarifs de la grille Omni. Realtime International : entrée texte $0.23/audio $0.93, sortie texte $0.70/audio $1.87 [Alibaba]"],
 ["Mistral AI","Ministral 3 – 8B",0.15,0.15,0.015,"n","Contexte 262K ; cache read confirmé le 09/10, sans date de changement publiée [Mistral]"],
@@ -245,7 +246,6 @@ const M=[
 ["Mistral AI","Ministral 3 – 14B",0.2,0.2,0.02,"n","Contexte 262K ; cache read confirmé le 09/10, sans date de changement publiée [Mistral]"],
 ["Alibaba","Qwen3.6-flash",0.25,1.5,null,"n","Nouveau — prix double env. au-delà de 256K [Alibaba] Cache disponible, prix non publié (N/A)."],
 ["Google","Gemini 3.5 Flash-Lite",0.3,2.5,0.03,"n","Nouveau — remplace probablement Gemini 3.1 Flash-Lite, annoncé le 21/07/2026 [Google] Grille : input $0.30 ; output $2.50 ; cache read $0.03 + $1.00/h stockage. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
-["Google","Gemini 2.5 Flash",0.3,2.5,0.03,"","Prix modifié le 02/07/2026 ; accès restreint depuis le 18/09 aux utilisateurs existants, non déprécié [Google]"],
 ["MiniMax","MiniMax-M3",0.3,1.2,0.06,"$","Réduction permanente de 50 % ; au-delà de 512K : $0.60/$2.40, cache $0.12 [MiniMax]"],
 ["Alibaba","Qwen3.5-27B",0.3,2.4,null,""," Grille : input $0.30 ; output $2.40 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
 ["Amazon","Nova 2 Lite",0.3,2.5,null,""," Grille : input $0.30 ; output $2.50 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
@@ -258,7 +258,6 @@ const M=[
 ["Alibaba","Qwen3.5-Omni-Flash",0.4,2.2,null,""," Grille : input $0.40 ; output $2.20 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
 ["Alibaba","Qwen3.5-122B-A10B",0.4,3.2,null,""," Grille : input $0.40 ; output $3.20 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
 ["MiniMax","MiniMax-M3 (Priority)",0.45,1.8,0.09,"$","Service tier prioritaire à 1,5× ; au-delà de 512K : $0.90/$3.60, cache $0.18 [MiniMax]"],
-["Mistral AI","Mistral Large 3",0.5,1.5,0.05,"","Contexte 262K ; dépréciation annoncée pour le 31/10/2026, retrait prévu le 30/04/2027, remplacement Large 4. La fiche affiche déjà DEPRECATED au contrôle du 30/10 mais sa date d’effet est le lendemain ; ne pas assimiler cette annonce à un arrêt actuel. Derniers tarifs relevés, absents de la grille générale actuelle [Mistral]"],
 ["Google","Gemini 3 Flash Preview",0.5,3.0,0.05,"",""],
 ["Alibaba","Qwen3.6-Plus (Intl)",0.5,3.0,null,""," Cache disponible, prix non publié (N/A)."],
 ["Alibaba","Qwen3.8-27B (International)",0.5,3.0,0.1,"n","Nouveau le 01/09 - contexte 1M ; Chine $0.424/$1.696, cache $0.085 [Alibaba]"],
@@ -268,12 +267,9 @@ const M=[
 ["OpenAI","GPT-5.4-mini",0.75,4.5,0.075,"n","Nouveau — contexte 400K [OpenAI]"],
 ["Google","Gemini 3.8 Flash",0.75,3.75,0.075,"m","Nouveau le 02/09 - contexte 1.05M ; promotion jusqu'au 31/12/2026, puis $1.50/$7.50, cache $0.15 [Google] Grille : input $0.75 promo ; output $3.75 promo ; cache read $0.075 + $0.50/h stockage. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
 ["Google","Gemini 3.6 Flash",0.75,3.75,0.075,"m","Prix corrigé - promotion jusqu'au 31/12/2026, puis $1.50/$7.50, cache $0.15 et stockage $1.00/h [Google] Grille : input $0.75 promo ; output $3.75 promo ; cache read $0.075 + $0.50/h stockage. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
-["Moonshot","Kimi K2.7 Code",0.95,4.0,0.19,"$","Spécialisé code, contexte 262K. Série K2 : fermeture aux nouveaux inscrits le 31/10/2026, utilisateurs existants non affectés par cette étape ; retrait prévu d’ici fin décembre 2026, non effectif au 26/10 [Kimi]"],
-["Moonshot","Kimi K2.6",0.95,4.0,0.16,"","Modèle généraliste multimodal toujours actif, modes standard et thinking, contexte 262K. Série K2 : fermeture aux nouveaux inscrits le 31/10/2026, utilisateurs existants non affectés par cette étape ; retrait prévu d’ici fin décembre 2026, non effectif au 26/10 [Kimi]"],
 ["OpenAI","GPT-6.1 Terra",1.0,5.0,0.05,"n","Nouveau le 26/10/2026, API gpt-6.1-terra, contexte 1 050 000, sortie 128K ; entrée texte/image, sortie texte. Cache write 30 min $1.25, 12 h $2.50. Prompt >272K : input $2, output $7.50, cache read $0.10, write $2.50/$5 ; paliers appliqués à toute la requête. Batch/Flex −50 %, Fast ×2, régional +10 % si disponible. Tarif Standard, aucune échéance promotionnelle affichée ; score N/A [OpenAI]"],
 ["Z.ai","GLM-5",1.0,3.2,0.2,"",""],
 ["xAI","Grok Build 0.1",1.0,2.0,0.2,"n","Spécialisé code, contexte 256K ; seuil de prompt cache compris, tarif long sur toute la requête. Précision du relevé le 26/10, pas une hausse datée [xAI] Grille : input $1.00 (<200K) / $2.00 (≥200K) ; output $2.00 (<200K) / $4.00 (≥200K) ; cache read $0.20 / $0.40. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
-["Google","Gemini 2.5 Pro",1.25,10.0,0.125,"","Prix double au-delà de 200K tokens ; accès restreint depuis le 18/09 aux utilisateurs existants, non déprécié [Google]"],
 ["Meta","Muse Spark 1.1",1.25,4.25,0.15,"p","Génération précédente, toujours listée sur la page officielle Meta [Meta]"],
 ["Meta","Muse Spark 1.3",1.25,4.25,0.15,"n","Ajout correctif - lancé le 02/09, contexte 1M. Palier Contributor à $0.10/$0.20, cache $0.002, en échange de l'utilisation des données par Meta [Meta]"],
 ["xAI","Grok 4.20",1.25,2.5,0.2,"n","Variantes reasoning/non-reasoning/multi-agent, contexte 1M ; seuil de prompt cache compris, tarif long sur toute la requête. Précision du relevé le 26/10, pas une hausse datée [xAI] Grille : input $1.25 (<200K) / $2.50 (≥200K) ; output $2.50 (<200K) / $5.00 (≥200K) ; cache read $0.20 / $0.40. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
@@ -283,9 +279,9 @@ const M=[
 ["Z.ai","GLM-5.2",1.4,4.4,0.26,"n","Nouveau — lancé le 13/06/2026, contexte 1M, open-weight MIT [Z.ai]"],
 ["Z.ai","GLM-5.3",1.4,4.4,0.26,"n","Nouveau le 14/08 - nouveau flagship code et agents, même prix que GLM-5.2 [Z.ai]"],
 ["Alibaba","Qwen3.5-Omni-Plus",1.4,8.3,null,""," Grille : input $1.40 ; output $8.30 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
-["Mistral AI","Mistral Medium 3.5",1.5,7.5,0.15,"","Contexte 262K ; dépréciation annoncée pour le 31/10/2026, retrait prévu le 30/04/2027, remplacement Large 4. La fiche affiche déjà DEPRECATED au contrôle du 30/10 mais sa date d’effet est le lendemain ; ne pas anticiper le retrait. Derniers tarifs relevés, absents de la grille générale actuelle [Mistral]"],
-["Google","Gemini Omni Flash GA",1.5,9.0,null,"n","Ajout correctif, API gemini-omni-1.1-flash, remplace gemini-omni-flash-preview arrêté le 22/10. Prix input multimodal et output texte ; output vidéo $17.50/1M, environ $0.10/s en 720p. Contexte N/A dans la grille consultée, aucun free tier ; pas une nouvelle promotion [Google] Grille : input $1.50 ; output $9.00 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
-["Moonshot","Kimi K2.7 Code HighSpeed",1.9,8.0,0.38,"n","Même modèle que K2.7 Code, débit supérieur, contexte 262K. Série K2 : fermeture aux nouveaux inscrits le 31/10/2026, utilisateurs existants non affectés par cette étape ; retrait prévu d’ici fin décembre 2026, non effectif au 26/10 [Kimi]"],
+["Mistral AI", "Mistral Medium 3.5", 1.5, 7.5, 0.15, "", "Contexte 262K ; dépréciation annoncée pour le 31/10/2026, retrait prévu le 30/04/2027, remplacement Large 4. La fiche affiche déjà DEPRECATED au contrôle du 30/10 mais sa date d’effet est le lendemain ; ne pas anticiper le retrait. Derniers tarifs relevés, absents de la grille générale actuelle [Mistral] Contrôle du 15/11 contradictoire : absente de la grille, non listée parmi les dépréciés ; statut à reconfirmer."],
+["Google", "Gemini Omni Flash GA", 1.5, 9.0, null, "n", "Ajout correctif, API gemini-omni-1.1-flash, remplace gemini-omni-flash-preview arrêté le 22/10. Prix input multimodal et output texte ; output vidéo $17.50/1M, environ $0.10/s en 720p. Contexte N/A dans la grille consultée, aucun free tier ; pas une nouvelle promotion [Google] Grille : input $1.50 ; output $9.00 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais. Successeur gemini-omni-1.2-flash GA le 05/11 (output vidéo $12/1M) ; 1.1 routé vers 1.2 le 03/12/2026."],
+["Google", "Gemini 4 Hydrogen", 1.5, 7.5, 0.075, "n", "GA le 12/11/2026, gemini-4-hydrogen, contexte 1M. Tarif standard sans promotion, free tier disponible ; Batch/Flex $0.75/$3.75. Nouveau niveau de thinking xhigh ; score N/A [Google]"],
 ["Moonshot","Kimi K3.1 Pro",2.0,10.0,0.2,"n","Lancement créateur le 24/10/2026, API kimi-k3.1-pro, contexte 1 048 576 tokens ; cache write 5 min $2.00, 1 h $4.00. API directe PAYG ; accès après recharge réussie d’au moins $1. Catalogue OpenRouter Pro créé le 23/10 à 17:56:28 UTC, événement distinct du billet créateur ; poids annoncés au plus tard le 04/11, publication non confirmée [Kimi, OpenRouter]"],
 ["xAI","Grok 4.5",2.0,6.0,0.3,"p","Génération précédente, contexte 500K [xAI] Grille : input $2.00 (<200K) / $4.00 (≥200K) ; output $6.00 (<200K) / $12.00 (≥200K) ; cache read $0.30 / $0.60. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
 ["xAI","Grok 4.6",2.0,6.0,0.5,"p","Génération précédente depuis le 21/09, contexte 500K [xAI] Grille : input $2.00 (<200K) / $4.00 (≥200K) ; output $6.00 (<200K) / $12.00 (≥200K) ; cache read $0.50 / $1.00. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
@@ -297,229 +293,227 @@ const M=[
 ["OpenAI","GPT-6 Sol",2.0,10.0,0.2,"p","Génération précédente, toujours disponible ; lancé le 22/09 ; contexte court : cache write $2.50. Long contexte >272K : $4/$15, cache read $0.40, write $5 ; Batch/Flex $1/$5 en contexte court [OpenAI] Cache write 12 h depuis le 20/10 : 2.5× le prix input du palier/service tier concerné (30 min : 1.25×) ; cache read distinct [OpenAI]"],
 ["Anthropic","Claude Sonnet 5.5",2.0,10.0,0.1,"n","Lancé le 28/09 ; API claude-sonnet-5-5, contexte 1M, sortie 128K. Cache read réduit de 50 % le 07/10 ($0.20 → $0.10) ; input/output et cache write inchangés : 5 min $2.50, 1 h $4 ; Batch $1/$5. Thinking adaptatif ; tool_choice any/tool refusé (erreur 400). Retrait non avant le 28/09/2027 [Anthropic]"],
 ["Google","Gemini 4 Argon",2.0,10.0,0.1,"m","GA le 13/10/2026 — gemini-4-argon. Promotion jusqu’au 30/11/2026 inclus ; dès le 01/12, standard $4/$20, cache $0.20. Contexte unifié entrée + raisonnement + sortie 1 048 576 tokens ; sortie synchrone 65 536, long decode jusqu’au budget restant. Cache implicite uniquement, pas de cache explicite ni de free tier. [Google]"],
+["Google", "Gemini 4 Carbon", 2.0, 10.0, 0.1, "m", "GA le 10/11/2026, gemini-4-carbon, contexte 1M. Tarif de lancement jusqu’au 30/11/2026 ; dès le 01/12 : $4/$20, cache $0.20. Pas de free tier, cache implicite uniquement [Google]"],
 ["Alibaba","Qwen3.7-Max",2.5,7.5,null,"m","Grille International actuelle ; ancienne promotion à $1.25/$3.75 non confirmée, écart rectifié le 25/09 [Alibaba] Cache disponible, prix non publié (N/A)."],
 ["OpenAI","GPT-5.4",2.5,15.0,0.25,"n","Nouveau — contexte 1.05M, remplace GPT-4.1/GPT-4o [OpenAI]"],
 ["Moonshot","Kimi K3",3.0,15.0,0.3,"n","Lancé le 16/07/2026, toujours disponible après K3.1 Pro ; remplace Kimi K2 Thinking, MoE 2.8T paramètres, contexte 1M, natif multimodal, tarif plat quel que soit le contexte ; cache write TTL 5 min $3.00, TTL 1 h $6.00/1M [Kimi]"],
 ["Moonshot","Kimi K3.1 Pro Highspeed",4.0,20.0,0.2,"n","Variante rapide, API kimi-k3.1-pro-highspeed, grille directe contrôlée le 26/10, contexte 1 048 576 tokens ; cache write 5 min $4.00, 1 h $8.00. Gamme K3.1 Pro annoncée le 24/10 ; aucune variante Highspeed observée dans le catalogue OpenRouter collecté, aucun score extrapolé [Kimi]"],
-["OpenAI","GPT-5.6-Sol",4.0,20.0,0.4,"m","Prix promo depuis le 21/08 - au moins jusqu'au 21/11/2026. Long contexte : $8/$30, cache $0.80 [OpenAI] Cache write 12 h depuis le 20/10 : 2.5× le prix input du palier/service tier concerné (30 min : 1.25×) ; cache read distinct [OpenAI]"],
+["OpenAI", "GPT-5.6-Sol", 4.0, 20.0, 0.4, "m", "Prix promo depuis le 21/08 - jusqu'au 30/11/2026 selon la page pricing relue le 15/11. Long contexte : $8/$30, cache $0.80 [OpenAI] Cache write 12 h depuis le 20/10 : 2.5× le prix input du palier/service tier concerné (30 min : 1.25×) ; cache read distinct [OpenAI]"],
 ["Anthropic","Claude Opus 5.5",4.0,20.0,0.2,"n","Nouveau le 22/09 — API claude-opus-5-5, contexte 1M, sortie 128K, cache write 5 min $5. Thinking adaptatif toujours actif. Fast mode $8/$40, sorti de research preview le 15/10, sans demande d’accès ni beta header ; disponible sur API Claude et Microsoft Foundry Azure, ainsi que sur Claude Models on Google Cloud (Anthropic managed) depuis le 22/10. Opus 5 et 4.8 restent en research preview [Anthropic]"],
 ["Meta","Muse Wonder",4.0,20.0,0.2,"n","API muse-wonder-1.0, contexte 1M ; tarif direct Meta. Ne pas confondre avec Wonder Full, réservé à Muse Code [Meta]"],
 ["OpenAI","GPT-5.5",5.0,30.0,0.5,"p","Génération précédente — remplacée par GPT-5.6 comme flagship [13, 27, OpenAI]"],
+["Anthropic", "Claude Fable 5.2", 8.0, 40.0, 0.2, "n", "Nouveau le 09/11/2026, claude-fable-5-2, contexte 1M, sortie 128K ; cache write 5 min $10, 1 h $16 ; Batch $4/$20 ; fast mode $16/$80 [Anthropic]"],
+["Anthropic", "Claude Mythos 5.2", 8.0, 40.0, 0.2, "n", "Nouveau le 09/11/2026, mêmes tarifs que Fable 5.2, accès limité aux organisations vérifiées ; fast mode $16/$80 [Anthropic]"],
 ["OpenAI","GPT-6 Astra",10.0,50.0,1.0,"n","Lancé le 03/09 ; cache write $12.50. Long contexte >272K : $20/$75, cache read $2, write $25 ; Batch/Flex $5/$25 en contexte court ; Fast $20/$100 ; Ultrafast depuis le 29/09 : $60/$300, cache $6, write $75 (long contexte $120/$450, cache $12, write $150) [OpenAI] Cache write 12 h depuis le 20/10 : 2.5× le prix input du palier/service tier concerné (30 min : 1.25×) ; cache read distinct [OpenAI]"],
 ["Anthropic","Claude Fable 5.1",10.0,50.0,0.25,"n","Nouveau le 01/09 — contexte 1M, cache write 5 min $12.50, 1 h $20 [Anthropic]"],
 ["Anthropic","Claude Mythos 5.1",10.0,50.0,0.25,"n","Nouveau le 01/09 — mêmes tarifs, accès sur invitation Project Glasswing [Anthropic]"],
+["OpenAI", "GPT-6 Astra Law", 10.0, 50.0, 1.0, "m", "Ajout correctif : variante juridique spécialisée de la grille officielle ; promotion au moins jusqu’au 31/12/2026, prix post-promo N/A [OpenAI]"],
 ["OpenAI","GPT-5.6-Cyber",12.5,75.0,1.25,"n","Modèle Daybreak spécialisé cybersécurité, cache write $15.625 [OpenAI] Cache write 12 h depuis le 20/10 : 2.5× le prix input du palier/service tier concerné (30 min : 1.25×) ; cache read distinct [OpenAI]"],
+["OpenAI", "GPT-6 Rosalind", 15.0, 75.0, 1.5, "n", "Ajout correctif : modèle spécialisé sciences de la vie, listé sur la grille officielle ; score N/A [OpenAI]"],
+["OpenAI", "GPT-6 Cyber", 20.0, 100.0, 2.0, "n", "Nouveau le 05/11/2026, spécialisé cybersécurité [OpenAI]"],
 ["OpenAI (Azure)","GPT-5.5-Pro Global",30.0,180.0,null,"n","Nouveau — remplace GPT-5 Pro Global [OpenAI] Grille : input $30.00 ; output $180.00 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."]
 ];
-// tier de performance : [tier, LLM Stats Score, note] · relevé du 30/10/2026
+// tier de performance : [tier, LLM Stats Score, note] · relevé du 13/11/2026
 const TIER={
   "Claude Opus 5.5": [
     1,
-    60.2
+    58.7
   ],
   "GPT-6 Astra": [
     1,
-    57.5
+    56.6
   ],
   "Claude Sonnet 5.5": [
     1,
-    57.9
+    57.0
   ],
   "GPT-5.6-Sol": [
     1,
-    52.7
+    52.2
   ],
   "Claude Fable 5.1": [
     1,
-    53.0
+    52.2
   ],
   "Muse Spark 1.3": [
     2,
-    51.9
+    51.6
   ],
   "Kimi K3": [
     2,
-    51.3
+    50.9
   ],
   "GPT-6.1 Sol": [
     1,
-    53.3
+    52.9
   ],
   "GLM-5.3": [
     2,
-    50.5
+    49.9
   ],
   "Qwen3.8-Max": [
     2,
-    50.4
+    50.0
   ],
   "DeepSeek-V4.1-Flash": [
     2,
-    50.7,
+    48.9,
     "Score de la révision exacte DeepSeek-V4.1-Flash-1017 ; famille distincte à 49,4"
   ],
   "DeepSeek-V4-Pro-0813": [
     2,
-    49.8
+    48.9
   ],
   "GPT-5.6-Terra": [
     2,
-    49.0
+    48.5
   ],
   "Gemini 3.8 Flash": [
     2,
-    48.7
-  ],
-  "GLM-5.3-Flash": [
-    2,
     48.4
   ],
-  "Muse Spark 1.1": [
-    2,
-    48.0
-  ],
-  "GPT-6 Sol": [
+  "GLM-5.3-Flash": [
     3,
-    47.4
+    47.9
   ],
-  "Qwen3.8-Flash (Global)": [
+  "Muse Spark 1.1": [
     3,
     47.8
   ],
-  "Gemini 3.7 Flash": [
+  "GPT-6 Sol": [
     3,
-    47.2
+    46.8
+  ],
+  "Qwen3.8-Flash (Global)": [
+    3,
+    47.4
   ],
   "Grok 4.7": [
     3,
-    46.1
+    45.4
   ],
   "Grok 4.6": [
     3,
-    44.2
+    43.9
   ],
   "Qwen3.8-27B (International)": [
     3,
-    44.0
+    43.7
   ],
   "GPT-5.6-Luna": [
     3,
-    43.9
+    43.5
   ],
   "GPT-6 Luna": [
     3,
-    43.0
-  ],
-  "Kimi K2.6": [
-    3,
-    43.1
+    42.4
   ],
   "Gemini 3.1 Pro Preview": [
     3,
-    42.8
+    42.7
   ],
   "Gemini 3.6 Flash": [
     3,
-    42.3
+    42.0
   ],
   "Qwen3.7-Plus": [
     3,
-    42.0
+    41.7
   ],
   "GPT-5.4": [
     3,
-    41.4
+    41.2
   ],
   "MiniMax-M3": [
     3,
-    40.6
+    40.5
   ],
   "GLM-5.1": [
     4,
-    38.6
+    38.5
   ],
   "GLM-5": [
     4,
-    36.6
+    36.5
   ],
   "Qwen3.6-27B": [
     4,
-    34.9
-  ],
-  "MiniMax-M2.7": [
-    4,
-    35.2
+    34.7
   ],
   "Qwen3.5-27B": [
     4,
-    33.3
+    33.0
   ],
   "GPT-5.4-mini": [
     4,
-    29.5
+    29.2
   ],
   "Gemini 3.5 Flash-Lite": [
     4,
-    29.2
+    29.1
   ],
   "Mistral Medium 3.5": [
     4,
-    25.9
-  ],
-  "GPT-5.4-nano": [
-    4,
-    26.1
+    25.6
   ],
   "Qwen3.5-9B": [
     4,
-    24.0
+    23.8
   ],
   "Mistral Small 4": [
     4,
     18.1
   ],
   "GLM-5.3-FlashX": [
-    2,
-    48.4,
-    "score du modèle de base, variante de vitesse"
+    3,
+    47.9,
+    "Variante rapide : score et tier de GLM-5.3-Flash au 13/11 (même modèle, débit supérieur)"
   ],
   "MiniMax-M3 (Priority)": [
     3,
-    40.6,
-    "score du modèle de base, variante de vitesse"
-  ],
-  "MiniMax-M2.7-highspeed": [
-    4,
-    35.2,
+    40.5,
     "score du modèle de base, variante de vitesse"
   ],
   "Gemini 4 Argon": [
     1,
-    54.4
+    53.6
   ],
   "Claude Haiku 5.5": [
     2,
-    49.3
+    49.0
   ],
   "Mistral Large 4": [
     3,
-    46.8
+    46.0
   ],
   "Muse Wonder": [
     2,
-    49.0
+    49.7,
+    "Score de l’URL muse-wonder-1.0 au 13/11 (API muse-wonder-1.0)"
   ],
   "Kimi K3.1 Pro": [
     1,
-    55.5
+    54.9
   ],
   "GPT-6.1 Terra": [
     3,
-    47.5
+    47.0
   ],
   "Muse Spark Open": [
     3,
-    45.0
+    44.9
+  ],
+  "Claude Fable 5.2": [
+    1,
+    61.1
+  ],
+  "Gemini 4 Carbon": [
+    1,
+    57.2
+  ],
+  "Muse Ember": [
+    3,
+    45.9
   ]
 };
 const FREE=[
@@ -535,7 +529,8 @@ const FREE=[
 ["OpenAI","gpt-oss-20b","Via OpenRouter · 131K"],
 ["Meta","Llama 3.3 70B Instruct","Via OpenRouter · 131K"],
 ["Z.ai","GLM-4.7-Flash","Nouveau — gratuit, sans quota crédit, optimisé rapidité [Z.ai] · N/A"],
-["Z.ai","GLM-4.5-Flash","Nouveau — gratuit, sans quota crédit [Z.ai] · N/A"]
+["Z.ai","GLM-4.5-Flash","Nouveau — gratuit, sans quota crédit [Z.ai] · N/A"],
+["Google","Gemini 4 Hydrogen (free tier)","GA le 12/11, via Google AI Studio, limites de débit ; données utilisées pour améliorer les produits [Google] · 1M"]
 ];
 const SUBS=[
 ["Anthropic — Claude","Prix mensuels USD · contrôle du 09/10/2026",[["Free","$0","Limité · Chat web, iOS, Android, desktop. Web search, mémoire, MCP distant, Extended Thinking"],["Pro","$20/mo","Élevé (> Free) · + Claude Code, chat et tâches Cowork réunis dans Claude, Research, projets illimités ; Fable accessible via crédits d’usage, pas de quota Pro de 50 % confirmé · annuel : $200 ($17/mo)"],["Max 5x","$100/mo","5x Pro · Tout Pro + limites output plus élevées, accès prioritaire en cas de fort trafic ; $100/mois de crédits API Claude à réclamer (depuis le 07/10)"],["Max 20x","$200/mo","20x Pro · Idem Max 5x avec volume 20x ; $200/mois de crédits API Claude à réclamer (depuis le 07/10)"],["Team Standard","$25/siège/mo","> Pro · Admin centralisé, SSO, connecteurs, recherche sur docs org. Pas d'entraînement sur vos données ; $20/mois de crédits API par siège, mutualisés · annuel : $240/siège ($20/mo)"],["Team Premium","$125/siège/mo","5x Standard · Même fonctionnalités que Team Standard avec 5x le volume du siège standard ; $100/mois de crédits API par siège, mutualisés (plafond Team $500/mois) · annuel : $1 200/siège ($100/mo)"],["Enterprise","$20/siège + API/mo","Illimité (API) · SCIM, logs d'audit, API conformité, rétention personnalisée, HIPAA optionnel, whitelist IP · annuel : Annuel"]]],
@@ -545,7 +540,7 @@ const SUBS=[
 ["xAI — anciens plans conservables","Montants historiques non reconfirmés pour les nouvelles souscriptions ; migration volontaire vers The X Subscription, pas automatique.",[["X Premium","$8/mo","Accès Grok de base dans la plateforme X · annuel : $84"],["X Premium+","$40/mo","Accès Grok étendu dans X, sans publicités · annuel : $420"],["SuperGrok Lite","$10/mo","Accès Grok Imagine, usage léger. Abonnement autonome (sans X)"],["SuperGrok","$30/mo","Grok 4 et 4.1, contexte 128k, DeepSearch, Big Brain mode, voix, ~100 prompts / 2h · annuel : $300 ($25/mo)"],["SuperGrok Heavy","$300/mo","Grok 4.3, Grok 4 Heavy (multi-agent), contexte 256k, raisonnement parallèle"],["Grok Business","$30/siège/mo","Collaboration équipe, billing centralisé, admin workspace"]]],
 ["Mistral AI — Le Chat","Crédits affichés le 23/10 ; date de prise d’effet N/A",[["Free","$0","Accès aux modèles Mistral, génération d’images, interpréteur de code et 100+ connecteurs ; crédits API actuels N/A, ancien montant de $10 non reconfirmé"],["Pro","$14.99/mo","Messages et recherches web étendus, Mistral Vibe (coding CLI, IDE, web), support chat et email et $25.50/mois de crédits API, montant affiché le 23/10 (date de prise d’effet N/A)"],["Education","$5.99/mo","Plan Pro à tarif étudiant, max 12 mois, institutions accréditées uniquement et $15/mois de crédits API"],["Team","$24.99/siège/mo","30 Go de stockage / utilisateur, vérification de domaine, export de données, workspace collaboratif"],["Enterprise","Sur devis","Déploiements privés, modèles et agents personnalisés, SAML SSO, white-label, logs d'audit"]]],
 ["MiniMax — Token Plan","Prix observés le 02/10 ; date de hausse inconnue · sans musique",[["Plus","$22/mo","Projets personnels et prototypage, quotas glissants sur 5 heures et hebdomadaires"],["Max","$55/mo","Usage quotidien avec agents et multimodal, quotas glissants sur 5 heures et hebdomadaires"],["Ultra","$132/mo","Workflows agents intensifs et sessions longues, quotas glissants sur 5 heures et hebdomadaires"]]],
-["MiniMax — M Plan","Contrôle du 23/10 : −50 % le premier mois jusqu’au 31/10/2026 UTC+8, heure N/A ; puis standard. Sans musique.",[["Go","$22/mo","Base ; M3.1 Flash, image, audio, web et compréhension multimodale ; sans H3 · premier mois : $11 jusqu’au 31/10 (UTC+8) · annuel : $220"],["Explore","$55/mo","3× Go ; inclut H3 vidéo · premier mois : $27.50 jusqu’au 31/10 (UTC+8) · annuel : $550"],["Build","$132/mo","7.5× Go ; H3 vidéo et accès prioritaire aux heures de pointe · premier mois : $66 jusqu’au 31/10 (UTC+8) · annuel : $1 320"]]],
+["MiniMax — M Plan","Promotion premier mois (−50 %) échue le 31/10/2026 ; tarifs standard. Page non rendue le 15/11. Sans musique.",[["Go","$22/mo","Base ; M3.1 Flash, image, audio, web et compréhension multimodale ; sans H3 · annuel : $220"],["Explore","$55/mo","3× Go ; inclut H3 vidéo · annuel : $550"],["Build","$132/mo","7.5× Go ; H3 vidéo et accès prioritaire aux heures de pointe · annuel : $1 320"]]],
 ["API uniquement","Facturation à l’usage distincte des abonnements · conditions documentées au 26/10, couverture partielle",[["DeepSeek","Pay-as-you-go","Crédit prépayé, pas d'abonnement mensuel"],["MiniMax","Pay-as-you-go + Token Plan / M Plan","API à l’usage ou abonnements distincts ; M3.1 Flash disponible en PAYG depuis le 19/10, ancienne Preview distincte."],["Cohere","Pay-as-you-go + enterprise","Trial gratuit ; Model Vault : $2 000–4 300/mois par instance dans la table visible contrôlée le 26/10 (Embed 5 Small à Parse 5 XL), pas une fourchette de tous les devis ; date de prise d’effet N/A"],["Together AI","Pay-as-you-go","Serverless + endpoints dédiés, pas d'abonnement"],["Groq","Pay-as-you-go","On-demand, offres entreprise sur devis"],["Fireworks AI","Pay-as-you-go","Serverless + GPU on-demand (H100 80 GB $8/h ; $0.134/min affiché séparément, taux arrondi), crédit $1 offert ; correction du relevé le 26/10, date de prise d’effet N/A"],["Alibaba (Qwen)","Pay-as-you-go + Token Plan","Éditions Personal et Team ; région Singapore"],["xAI (API)","Pay-as-you-go","API Grok distincte de The X Subscription et des anciens abonnements conservables"],["IBM, NVIDIA, Poolside","Pay-as-you-go","Pas de plan consumer public contrôlé dans ce relevé"],["Meta","API + Muse Code","Wonder Full par abonnement uniquement, voir ci-dessus"]]],
 ["Z.ai — GLM Coding Plan","Prix mensuels USD observés le 17/10/2026, distincts de l’API ; équivalents mensuels annuels $12.60/$56/$117.60, pas les prix mensuels.",[["Lite","$18/mo","10 000 crédits/semaine ; les abonnements historiques conservent leurs règles"],["Pro","$80/mo","6× Lite"],["Max","$168/mo","14× Lite"]]],
 ["Alibaba — Token Plan Personal","Région Singapore · relevé du 17/10/2026 · fin de promotion N/A",[["Lite","$6/mo","Standard $8 ; 11 500 crédits/mois"],["Essential","$10/mo","Standard $16 ; 25 500 crédits/mois"],["Standard","$18/mo","Standard $25 ; 45 000 crédits/mois"],["Pro","$68/mo","Standard $80 ; 180 000 crédits/mois"]]],
@@ -553,6 +548,11 @@ const SUBS=[
 ["xAI — The X Subscription","Annonce du 12/10 : bundle Grok, Grok Bot, Cursor et X. Annuels et promotions individuelles N/A. Équipes Premium/Super/Ultra au même prix par siège. Modèles tiers Cursor : top-ups séparés au prix API catalogue. Anciens abonnements conservables.",[["Plus","$8/mo","Base · annuel : N/A"],["Premium","$30/mo","4× Plus · annuel : N/A"],["Super","$100/mo","15× Plus · annuel : N/A"],["Ultra","$200/mo","50× Plus · annuel : N/A"]]]
 ];
 const CH_NEW=[
+["Gemini 4 Carbon", "Google — GA le 10/11 : $2/$10, cache implicite $0.10 jusqu’au 30/11 ; dès le 01/12 $4/$20, cache $0.20. Contexte 1M, pas de free tier. T1 (57,2)."],
+["Gemini 4 Hydrogen", "Google — GA le 12/11 : $1.50/$7.50, cache $0.075, sans promotion ; free tier disponible. Contexte 1M, thinking xhigh. Score N/A."],
+["Muse Ember", "Meta — muse-ember-1.0 : $0.10/$0.50, cache $0.004 jusqu’à 200K ; $0.30/$1.50 au-delà. Contexte 1M. T3 (45,9)."],
+["Claude Fable 5.2 & Mythos 5.2", "Anthropic — 09/11 : $8/$40, cache read $0.20, write 5 min $10 / 1 h $16, Batch $4/$20, fast mode $16/$80 ; contexte 1M. Mythos 5.2 en accès limité. Fable 5.2 T1 (61,1)."],
+["GPT-6 Cyber, Rosalind & Astra Law", "OpenAI — GPT-6 Cyber le 05/11 à $20/$100 (cache $2) ; ajouts correctifs Rosalind $15/$75 et Astra Law $10/$50 en promotion au moins jusqu’au 31/12. Modèles spécialisés."],
 ["GPT-6.1 Terra","OpenAI — annoncé le 26/10 : Standard $1/$5/cache read $0.05 ; write 30 min $1.25, 12 h $2.50. >272K : $2/$7.50/cache $0.10 sur toute la requête ; contexte 1 050 000, sortie 128K. Fast ×2, Batch/Flex −50 %. Score et tier non extrapolés."],
 ["Kimi K3.1 Pro / Highspeed","Créateur : lancement le 24/10 ; catalogue OpenRouter Pro daté du 23/10 17:56:28 UTC, événements distincts. API directe Pro $2/$10/cache $0.20, Highspeed $4/$20/cache $0.20 ; contexte 1 048 576. Write 5 min/1 h : Pro $2/$4, Highspeed $4/$8. K3 reste actif à $3/$15 ; poids annoncés au plus tard le 04/11, publication non confirmée. Scores N/A."],
 ["GLM-5.3-Flash chez Mistral","Hébergé depuis le 22/10 à $0.15/$0.50/cache $0.03 ; pas de nouvelle ligne ni de changement du tarif direct Z.ai."],
@@ -606,8 +606,10 @@ const CH_NEW=[
 ["GLM-5.2","Z.ai — 13/06, $1.40/$4.40, 1M, open-weight MIT"]
 ];
 const CH_DEL=[
-["Mistral Medium 3.5 / Large 3 — annonce future","Fiches déjà marquées DEPRECATED le 30/10, date d’effet le 31/10/2026 ; retrait prévu le 30/04/2027, remplacement Large 4. Lignes conservées actives au 30/10 ; derniers tarifs relevés, absents de la grille générale actuelle, pas reconfirmés."],
-["Kimi série K2 — échéances futures","K2.6, K2.7 Code et HighSpeed restent actifs. Fermeture aux nouveaux inscrits le 31/10/2026, utilisateurs existants non affectés par cette étape ; retrait prévu d’ici fin décembre, date/heure précises N/A."],
+["Claude Opus 4.8 fast mode & Sonnet 4.5", "Anthropic — fast mode Opus 4.8 déprécié le 30/10 et Sonnet 4.5 retiré de l’API Claude, tous deux le 30/11/2026 ; migrations Opus 5.5 et Sonnet 5.5. Hors tableau actif."],
+["MiniMax M2.7 & highspeed", "Absents des pages pricing PAYG au 15/11 ; retrait annoncé au 18/11, pas encore échu."],
+["Mistral Large 3 & Medium 3.5", "Large 3 dépréciée depuis le 31/10, retrait le 30/04/2027 : sortie du tableau actif le 15/11. Medium 3.5 : signal contradictoire au 15/11 (absente de la grille, non listée parmi les dépréciés), ligne conservée."],
+["Kimi K2.6, K2.7 Code & HighSpeed", "Moonshot — listés parmi les modèles dépréciés au 15/11 : fermés aux comptes créés après le 01/11, retrait prévu fin décembre 2026. Sortis du tableau actif."],
 ["OpenAI direct — legacy du 23/10","Arrêt documentaire confirmé des alias/snapshots listés au 23/10, déjà hors sélection active ; pas de retrait supplémentaire. Ne pas étendre aux versions encore annoncées pour le 14/01/2027, ni à Azure (prix non revalidés)."],
 ["Échéances hébergeurs, périmètres distincts","Mistral zai-glm-5-2 : 31/10, sans retrait déduit chez Z.ai direct. Laguna S/XS 2.1 OpenRouter : expiration_date 2026-10-31, sans assimiler à la ligne Poolside historique. Fireworks serverless : 07/11, dédié/Reserved Throughput exclus et endpoints globaux MiniMax M3/GLM Flash conservés."],
 ["DeepSeek V4 Flash — offre gratuite","Ancienne entrée gratuite retirée le 17/10 : modèle remplacé, gratuité actuelle non confirmée ; ne pas déduire un accès gratuit à Flash-1017."],
@@ -622,7 +624,7 @@ const CH_DEL=[
 ["Claude Sonnet 4.5","Anthropic — déprécié le 30/09, arrêt annoncé le 30/11/2026 ; hors sélection API active"],
 ["Claude Sonnet 5","Anthropic — passe en legacy le 28/09, remplacé par Sonnet 5.5 ; toujours disponible à $2/$10, retrait non avant le 30/06/2027"],
 ["Gemini 3.1 Flash-Lite","Google — déprécié : arrêt au plus tôt le 07/05/2027, remplaçant Gemini 3.5 Flash-Lite (le statut « reste actif » du 11/08 est corrigé)"],
-["Gemini 2.5 Pro, Flash & Flash-Lite","Google — accès restreint depuis le 18/09 aux utilisateurs qui les ont déjà utilisés ; non dépréciés, restent au tableau"],
+["Gemini 2.5 Pro & 2.5 Flash", "Google — dépréciés le 02/11 : dès le 01/12/2026, requêtes routées vers Gemini 3.8 Flash et 3.5 Flash-Lite, avec changements d’API cassants. Sortis du tableau actif ; 2.5 Flash-Lite reste en accès restreint, non déprécié."],
 ["Sora (ChatGPT)","OpenAI — application fermée le 26/04, Videos API et modèles sora-2 arrêtés le 24/09 ; mention retirée du plan Plus"],
 ["Claude Opus 5, Fable 5, Opus 4.8, Opus 4.7 & Sonnet 4.6","Anthropic — rangés dans les Legacy Models le 22/09, toujours disponibles aux tarifs archivés ; modèles courants : Fable 5.1, Opus 5.5, Sonnet 5.5 et Haiku 5.5"],
 ["Grok 4.6","xAI — devient génération précédente le 21/09, remplacé par Grok 4.7 au même tarif"],
@@ -641,6 +643,8 @@ const CH_DEL=[
 ["Grok 4 & Grok 4-fast","xAI — retirés le 15/05, remplacés par Grok 4.3"]
 ];
 const CH_PRI=[
+["GPT-5.6 Sol — échéance", "OpenAI — la page pricing relue le 15/11 indique une promotion $4/$20 jusqu’au 30/11/2026, et non plus « au moins jusqu’au 21/11 »."],
+["MiniMax M Plan", "Promotion premier mois échue le 31/10 : tarifs standard $22/$55/$132. Page non rendue le 15/11, aucune nouvelle promotion constatée ni exclue."],
 ["Mistral Large 4 — correction du relevé 30/10","USD Standard affichés : $0.70/$2.10/cache $0.07, remplaçant le relevé $1.36/$4.18/cache $0.14. Date effective N/A ; pas de baisse datée ni promotion renouvelée présumée."],
 ["ChatGPT Pro / Business — crédits API","Annonce du 28/10 : Pro $100/$200/$500 par mois ; Business $20/siège Standard ou $100/siège Premium, mutualisés et plafonnés à $500/workspace/mois. Activation et éligibilité requises ; annuel prépayé distinct. Prix Premium Business N/A, ne pas utiliser celui de Standard."],
 ["xAI API — paliers précisés au 26/10","Grok Build : $1/$2/cache $0.20 sous 200K, puis $2/$4/cache $0.40 ; Grok 4.3/4.20 : $1.25/$2.50/cache $0.20, puis $2.50/$5/cache $0.40. Seuil ≥200K de prompt cache compris sur toute la requête ; régional US +10 %. Correction, pas hausse datée."],
@@ -727,7 +731,7 @@ function render(){
     const note=r.note?` <span class="note-ic" title="${r.note.replace(/"/g,"&quot;")}">ⓘ</span>`:"";
     return `<tr>
       <td><span class="mdl">${r.model}</span>${bd}${note}<span class="prov">${r.prov}</span></td>
-      <td class="tc">${r.t?`<span class="tier t${r.t[0]}" title="${r.t[2]?r.t[2].replace(/"/g,"&quot;"):"LLM Stats Score au 30/10/2026"}">T${r.t[0]}</span><span class="tier-sc">${r.t[1].toFixed(1).replace(".",",")}${r.t[2]?"*":""}</span>`:`<span class="tier-sc">—</span>`}</td>
+      <td class="tc">${r.t?`<span class="tier t${r.t[0]}" title="${r.t[2]?r.t[2].replace(/"/g,"&quot;"):"LLM Stats Score au 13/11/2026"}">T${r.t[0]}</span><span class="tier-sc">${r.t[1].toFixed(1).replace(".",",")}${r.t[2]?"*":""}</span>`:`<span class="tier-sc">—</span>`}</td>
       <td class="num">${r.free?"gratuit":fmt(r.input)}</td>
       <td class="num">${r.free?"gratuit":fmt(r.output)}</td>
       <td class="num">${fmt(r.cache)}</td>
