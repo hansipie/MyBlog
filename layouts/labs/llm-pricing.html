@@ -136,7 +136,7 @@
 <div class="llm-lab">
   <section aria-labelledby="llm-summary-title">
     <h2 id="llm-summary-title">Comparer les prix des API de modèles IA</h2>
-    <p>Ce comparateur rassemble {{ .Params.models }} modèles et leurs prix par million de tokens en entrée, en sortie et en cache lorsque ce tarif est publié. Les données tarifaires proviennent de {{ .Params.sources }} sources indexées, dont 12 relevés importés. Le dernier contrôle partiel par lecture des pages officielles date du {{ .Params.updated }}. La sélection comporte <span id="m-paid-copy"></span> entrées payantes et <span id="m-free-copy"></span> gratuites auprès de <span id="m-prov-copy"></span> fournisseurs. Les benchmarks restent datés séparément ci-dessous.</p>
+    <p>Ce comparateur rassemble {{ .Params.models }} modèles et leurs prix par million de tokens en entrée, en sortie et en cache lorsque ce tarif est publié. Les données tarifaires proviennent de {{ .Params.sources }} sources indexées, dont 12 relevés importés. Le dernier contrôle par lecture directe des pages officielles date du {{ .Params.updated }}. La sélection comporte <span id="m-paid-copy"></span> entrées payantes et <span id="m-free-copy"></span> gratuites auprès de <span id="m-prov-copy"></span> fournisseurs. Les benchmarks restent datés séparément ci-dessous.</p>
     <p>Le calculateur estime un coût mensuel à partir des volumes de tokens. Les filtres permettent ensuite de comparer les fournisseurs, les abonnements, les nouveaux modèles, les retraits et les changements de prix.</p>
   </section>
   <div class="lab-meta">
@@ -167,7 +167,7 @@
 
     <p class="lab-legend"><span class="li"><i></i>Input $/1M</span><span class="lo"><i></i>Output $/1M</span>
     <em>· échelle logarithmique</em></p>
-    <p class="lab-tiers">Tier de performance d'après le LLM Stats Score relevé le 13/11/2026 : collecte de 448 modèles sur 15 pages, dont 31 sans score. <b>T1</b> Frontier ≥ 52 · <b>T2</b> Premium 48–51,9 · <b>T3</b> Balanced 40–47,9 · <b>T4</b> Economy &lt; 40. « — » : modèle spécialisé, accès restreint ou score non publié. Comparez les prix à l'intérieur d'un même tier.</p>
+    <p class="lab-tiers">Tier de performance d'après le LLM Stats Score relevé le 28/11/2026 : collecte de 456 modèles, dont 424 scorés et 32 sans score. <b>T1</b> Frontier ≥ 52 · <b>T2</b> Premium 48–51,9 · <b>T3</b> Balanced 40–47,9 · <b>T4</b> Economy &lt; 40. « — » : modèle spécialisé, accès restreint ou score non publié. Comparez les prix à l'intérieur d'un même tier.</p>
 
     <div class="lab-tblwrap">
     <table id="tbl">
@@ -269,7 +269,6 @@ const M=[
 ["Google","Gemini 3.6 Flash",0.75,3.75,0.075,"m","Prix corrigé - promotion jusqu'au 31/12/2026, puis $1.50/$7.50, cache $0.15 et stockage $1.00/h [Google] Grille : input $0.75 promo ; output $3.75 promo ; cache read $0.075 + $0.50/h stockage. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
 ["OpenAI","GPT-6.1 Terra",1.0,5.0,0.05,"n","Nouveau le 26/10/2026, API gpt-6.1-terra, contexte 1 050 000, sortie 128K ; entrée texte/image, sortie texte. Cache write 30 min $1.25, 12 h $2.50. Prompt >272K : input $2, output $7.50, cache read $0.10, write $2.50/$5 ; paliers appliqués à toute la requête. Batch/Flex −50 %, Fast ×2, régional +10 % si disponible. Tarif Standard, aucune échéance promotionnelle affichée ; score N/A [OpenAI] Responses API différée (bêta) depuis le 17/11 : −30 % à 2 h ou −40 % à 8 h [OpenAI]."],
 ["Z.ai","GLM-5",1.0,3.2,0.2,"",""],
-["xAI","Grok Build 0.1",1.0,2.0,0.2,"n","Spécialisé code, contexte 256K ; seuil de prompt cache compris, tarif long sur toute la requête. Précision du relevé le 26/10, pas une hausse datée [xAI] Grille : input $1.00 (<200K) / $2.00 (≥200K) ; output $2.00 (<200K) / $4.00 (≥200K) ; cache read $0.20 / $0.40. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
 ["Meta","Muse Spark 1.1",1.25,4.25,0.15,"p","Génération précédente, toujours listée sur la page officielle Meta [Meta]"],
 ["Meta","Muse Spark 1.3",1.25,4.25,0.15,"n","Ajout correctif - lancé le 02/09, contexte 1M. Palier Contributor à $0.10/$0.20, cache $0.002, en échange de l'utilisation des données par Meta [Meta]"],
 ["xAI","Grok 4.20",1.25,2.5,0.2,"n","Variantes reasoning/non-reasoning/multi-agent, contexte 1M ; seuil de prompt cache compris, tarif long sur toute la requête. Précision du relevé le 26/10, pas une hausse datée [xAI] Grille : input $1.25 (<200K) / $2.50 (≥200K) ; output $2.50 (<200K) / $5.00 (≥200K) ; cache read $0.20 / $0.40. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
@@ -279,8 +278,8 @@ const M=[
 ["Z.ai","GLM-5.2",1.4,4.4,0.26,"n","Nouveau — lancé le 13/06/2026, contexte 1M, open-weight MIT [Z.ai]"],
 ["Z.ai","GLM-5.3",1.4,4.4,0.26,"n","Nouveau le 14/08 - nouveau flagship code et agents, même prix que GLM-5.2 [Z.ai]"],
 ["Alibaba","Qwen3.5-Omni-Plus",1.4,8.3,null,""," Grille : input $1.40 ; output $8.30 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
-["Google", "Gemini Omni Flash GA", 1.5, 9.0, null, "n", "Ajout correctif, API gemini-omni-1.1-flash, remplace gemini-omni-flash-preview arrêté le 22/10. Prix input multimodal et output texte ; output vidéo $17.50/1M, environ $0.10/s en 720p. Contexte N/A dans la grille consultée, aucun free tier ; pas une nouvelle promotion [Google] Grille : input $1.50 ; output $9.00 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais. Successeur gemini-omni-1.2-flash GA le 05/11 (output vidéo $12/1M) ; 1.1 routé vers 1.2 le 03/12/2026."],
-["Google", "Gemini 4 Hydrogen", 1.5, 7.5, 0.075, "n", "GA le 12/11/2026, gemini-4-hydrogen, contexte 1M. Tarif standard sans promotion, free tier disponible ; Batch/Flex $0.75/$3.75. Nouveau niveau de thinking xhigh ; score N/A [Google]"],
+["Google", "Gemini Omni Flash GA", 1.5, 9.0, null, "n", "Ajout correctif, API gemini-omni-1.1-flash et successeur gemini-omni-1.2-flash (GA le 05/11). Prix 1.2 confirmés le 28/11 : input multimodal $1.50, output texte $9.00, output vidéo $12.00/1M (~$0.07/s en 720p, −30 % face aux $17.50 de 1.1). Routage automatique de 1.1 vers 1.2 le 03/12/2026, aucun free tier [Google]"],
+["Google", "Gemini 4 Hydrogen", 1.5, 7.5, 0.075, "n", "GA le 12/11/2026, gemini-4-hydrogen, contexte 1M. Tarif standard sans promotion, free tier disponible ; Batch/Flex $0.75/$3.75. Nouveau niveau de thinking xhigh ; LLM Stats 47,5, T3 au 28/11 [Google]"],
 ["Alibaba","Qwen4-Max",1.5,4.5,0.075,"n","GA le 16/11, contexte 1M, tarif International (Singapour) ; cache implicite $0.075, écriture 5 min $1.875 / 1 h $3. Route Global : $1.413/$4.24, cache implicite $0.071 ; ne pas mélanger les zones. Quota de lancement Singapour 1M valable 90 jours [Alibaba]"],
 ["Moonshot","Kimi K3.1 Pro",2.0,10.0,0.2,"n","Lancement créateur le 24/10/2026, API kimi-k3.1-pro, contexte 1 048 576 tokens ; cache write 5 min $2.00, 1 h $4.00. API directe PAYG ; accès après recharge réussie d’au moins $1. Catalogue OpenRouter Pro créé le 23/10 à 17:56:28 UTC, événement distinct du billet créateur ; poids annoncés au plus tard le 04/11, publication non confirmée [Kimi, OpenRouter]"],
 ["xAI","Grok 4.5",2.0,6.0,0.3,"p","Génération précédente, contexte 500K [xAI] Grille : input $2.00 (<200K) / $4.00 (≥200K) ; output $6.00 (<200K) / $12.00 (≥200K) ; cache read $0.30 / $0.60. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."],
@@ -316,208 +315,61 @@ const M=[
 ["OpenAI", "GPT-6 Cyber", 20.0, 100.0, 2.0, "n", "Nouveau le 05/11/2026, spécialisé cybersécurité [OpenAI]"],
 ["OpenAI (Azure)","GPT-5.5-Pro Global",30.0,180.0,null,"n","Nouveau — remplace GPT-5 Pro Global [OpenAI] Grille : input $30.00 ; output $180.00 ; cache read N/A. Le calculateur utilise le premier tarif de chaque colonne, hors stockage et autres frais."]
 ];
-// tier de performance : [tier, LLM Stats Score, note] · relevé du 13/11/2026
+// tier de performance : [tier, LLM Stats Score, note] · relevé du 28/11/2026
 const TIER={
-  "Claude Opus 5.5": [
-    1,
-    58.7
-  ],
-  "GPT-6 Astra": [
-    1,
-    56.6
-  ],
-  "Claude Sonnet 5.5": [
-    1,
-    57.0
-  ],
-  "GPT-5.6-Sol": [
-    1,
-    52.2
-  ],
-  "Claude Fable 5.1": [
-    1,
-    52.2
-  ],
-  "Muse Spark 1.3": [
-    2,
-    51.6
-  ],
-  "Kimi K3": [
-    2,
-    50.9
-  ],
-  "GPT-6.1 Sol": [
-    1,
-    52.9
-  ],
-  "GLM-5.3": [
-    2,
-    49.9
-  ],
-  "Qwen3.8-Max": [
-    2,
-    50.0
-  ],
-  "DeepSeek-V4.1-Flash": [
-    2,
-    48.9,
-    "Score de la révision exacte DeepSeek-V4.1-Flash-1017 ; famille distincte à 49,4"
-  ],
-  "DeepSeek-V4-Pro-0813": [
-    2,
-    48.9
-  ],
-  "GPT-5.6-Terra": [
-    2,
-    48.5
-  ],
-  "Gemini 3.8 Flash": [
-    2,
-    48.4
-  ],
-  "GLM-5.3-Flash": [
-    3,
-    47.9
-  ],
-  "Muse Spark 1.1": [
-    3,
-    47.8
-  ],
-  "GPT-6 Sol": [
-    3,
-    46.8
-  ],
-  "Qwen3.8-Flash (Global)": [
-    3,
-    47.4
-  ],
-  "Grok 4.7": [
-    3,
-    45.4
-  ],
-  "Grok 4.6": [
-    3,
-    43.9
-  ],
-  "Qwen3.8-27B (International)": [
-    3,
-    43.7
-  ],
-  "GPT-5.6-Luna": [
-    3,
-    43.5
-  ],
-  "GPT-6 Luna": [
-    3,
-    42.4
-  ],
-  "Gemini 3.1 Pro Preview": [
-    3,
-    42.7
-  ],
-  "Gemini 3.6 Flash": [
-    3,
-    42.0
-  ],
-  "Qwen3.7-Plus": [
-    3,
-    41.7
-  ],
-  "GPT-5.4": [
-    3,
-    41.2
-  ],
-  "MiniMax-M3": [
-    3,
-    40.5
-  ],
-  "GLM-5.1": [
-    4,
-    38.5
-  ],
-  "GLM-5": [
-    4,
-    36.5
-  ],
-  "Qwen3.6-27B": [
-    4,
-    34.7
-  ],
-  "Qwen3.5-27B": [
-    4,
-    33.0
-  ],
-  "GPT-5.4-mini": [
-    4,
-    29.2
-  ],
-  "Gemini 3.5 Flash-Lite": [
-    4,
-    29.1
-  ],
-  "Mistral Medium 3.5": [
-    4,
-    25.6
-  ],
-  "Qwen3.5-9B": [
-    4,
-    23.8
-  ],
-  "Mistral Small 4": [
-    4,
-    18.1
-  ],
-  "GLM-5.3-FlashX": [
-    3,
-    47.9,
-    "Variante rapide : score et tier de GLM-5.3-Flash au 13/11 (même modèle, débit supérieur)"
-  ],
-  "MiniMax-M3 (Priority)": [
-    3,
-    40.5,
-    "score du modèle de base, variante de vitesse"
-  ],
-  "Gemini 4 Argon": [
-    1,
-    53.6
-  ],
-  "Claude Haiku 5.5": [
-    2,
-    49.0
-  ],
-  "Mistral Large 4": [
-    3,
-    46.0
-  ],
-  "Muse Wonder": [
-    2,
-    49.7,
-    "Score de l’URL muse-wonder-1.0 au 13/11 (API muse-wonder-1.0)"
-  ],
-  "Kimi K3.1 Pro": [
-    1,
-    54.9
-  ],
-  "GPT-6.1 Terra": [
-    3,
-    47.0
-  ],
-  "Muse Spark Open": [
-    3,
-    44.9
-  ],
-  "Claude Fable 5.2": [
-    1,
-    61.1
-  ],
-  "Gemini 4 Carbon": [
-    1,
-    57.2
-  ],
-  "Muse Ember": [
-    3,
-    45.9
-  ]
+  "Claude Fable 5.2": [1, 60.6],
+  "Gemini 4 Neon": [1, 58.5],
+  "Claude Opus 5.5": [1, 58.0],
+  "GPT-6.2 Astra": [1, 57.8],
+  "Gemini 4 Carbon": [1, 56.4],
+  "Claude Sonnet 5.5": [1, 56.3],
+  "GPT-6 Astra": [1, 55.5],
+  "Kimi K3.1 Pro": [1, 54.0],
+  "GPT-6.2 Sol": [1, 53.5],
+  "Gemini 4 Argon": [1, 52.7],
+  "GPT-6.1 Sol": [2, 51.8],
+  "Claude Fable 5.1": [2, 51.6],
+  "GPT-5.6-Sol": [2, 51.5],
+  "Muse Spark 1.3": [2, 50.8],
+  "Kimi K3": [2, 50.0],
+  "Qwen4-Max": [2, 49.8],
+  "Qwen3.8-Max": [2, 49.4],
+  "GLM-5.3": [2, 49.3],
+  "Muse Wonder": [2, 49.0, "Score de l’URL muse-wonder-1.0 au 28/11 (API muse-wonder-1.0)"],
+  "Claude Haiku 5.5": [2, 48.5],
+  "DeepSeek-V4.1-Flash": [2, 48.3, "Score de DeepSeek-V4.1-Flash au 28/11 ; révision DeepSeek-V4.1-Flash-1017 distincte à 49,8"],
+  "DeepSeek-V4-Pro-0813": [2, 48.3],
+  "GPT-5.6-Terra": [3, 47.8],
+  "GLM-5.3-Flash": [3, 47.6],
+  "GLM-5.3-FlashX": [3, 47.6, "Variante rapide : score et tier de GLM-5.3-Flash au 28/11 (même modèle, débit supérieur)"],
+  "Gemini 3.8 Flash": [3, 47.6],
+  "Gemini 4 Hydrogen": [3, 47.5],
+  "Muse Spark 1.1": [3, 47.5],
+  "Qwen3.8-Flash (Global)": [3, 47.0],
+  "GPT-6.1 Terra": [3, 46.0],
+  "GPT-6 Sol": [3, 45.7],
+  "Mistral Large 4": [3, 45.6],
+  "Muse Ember": [3, 44.9],
+  "Grok 4.7": [3, 44.8],
+  "Muse Spark Open": [3, 44.6],
+  "Qwen3.8-27B (International)": [3, 43.2],
+  "Grok 4.6": [3, 43.1],
+  "GPT-5.6-Luna": [3, 42.9],
+  "Gemini 3.1 Pro Preview": [3, 42.2],
+  "Gemini 3.6 Flash": [3, 41.8],
+  "GPT-6 Luna": [3, 41.5],
+  "Qwen3.7-Plus": [3, 41.3],
+  "GPT-5.4": [3, 40.8],
+  "MiniMax-M3": [3, 40.1],
+  "MiniMax-M3 (Priority)": [3, 40.1, "score du modèle de base, variante de vitesse"],
+  "GLM-5.1": [4, 38.2],
+  "GLM-5": [4, 36.0],
+  "Qwen3.6-27B": [4, 34.4],
+  "Qwen3.5-27B": [4, 32.7],
+  "GPT-5.4-mini": [4, 28.9],
+  "Gemini 3.5 Flash-Lite": [4, 28.8],
+  "Qwen3.5-9B": [4, 23.6],
+  "Mistral Small 4": [4, 17.9]
 };
 const FREE=[
 ["Baidu","CoBuddy","Optimisé code/agents · 131K"],
@@ -614,10 +466,11 @@ const CH_NEW=[
 ["GLM-5.2","Z.ai — 13/06, $1.40/$4.40, 1M, open-weight MIT"]
 ];
 const CH_DEL=[
+["Grok Build 0.1","xAI — fin de vie effective le 19/11/2026 (plus servi sur l’API selon les release notes officielles). Retiré du tableau actif."],
 ["Mistral Medium 3.5","Dépréciée depuis le 31/10/2026, remplacement Mistral Large 4 ; retrait annoncé le 30/04/2027 (pas un arrêt constaté). Derniers tarifs relevés ; absence de la grille actuelle [Mistral]"],
 ["Claude Opus 4.5","Dépréciation annoncée le 23/11 ; arrêt de l’API Claude le 22/01/2027. Remplaçant Opus 5.5 ; déjà hors tableau actif."],
 ["Claude Opus 4.8 fast mode & Sonnet 4.5", "Anthropic — fast mode Opus 4.8 déprécié le 30/10 et Sonnet 4.5 retiré de l’API Claude, tous deux le 30/11/2026 ; migrations Opus 5.5 et Sonnet 5.5. Hors tableau actif."],
-["MiniMax M2.7 & highspeed", "Absents des pages pricing PAYG au 15/11 ; retrait annoncé au 18/11, pas encore échu."],
+["MiniMax M2.7 & highspeed", "Échéance de retrait PAYG du 18/11/2026 passée ; absents de la grille PAYG officielle relue le 28/11."],
 ["Mistral Large 3","Dépréciée depuis le 31/10, retrait annoncé le 30/04/2027 ; déjà hors tableau actif."],
 ["Kimi K2.6, K2.7 Code & HighSpeed", "Moonshot — listés parmi les modèles dépréciés au 15/11 : fermés aux comptes créés après le 01/11, retrait prévu fin décembre 2026. Sortis du tableau actif."],
 ["OpenAI direct — legacy du 23/10","Arrêt documentaire confirmé des alias/snapshots listés au 23/10, déjà hors sélection active ; pas de retrait supplémentaire. Ne pas étendre aux versions encore annoncées pour le 14/01/2027, ni à Azure (prix non revalidés)."],
@@ -653,6 +506,7 @@ const CH_DEL=[
 ["Grok 4 & Grok 4-fast","xAI — retirés le 15/05, remplacés par Grok 4.3"]
 ];
 const CH_PRI=[
+["Gemini Omni 1.2 Flash","Google — tarifs texte et vidéo confirmés le 28/11 : $1.50 input, $9.00 output texte, $12.00 output vidéo (~$0.07/s en 720p, −30 % face à 1.1) ; routage de 1.1 vers 1.2 le 03/12/2026."],
 ["OpenAI — traitement différé","Depuis le 17/11, fenêtres Responses API (bêta) : −30 % à 2 h, −40 % à 8 h sur GPT-6.2 Sol/Astra, GPT-6.1 Terra et GPT-6 Luna. Standard inchangé."],
 ["Mistral — cache Standard","La grille USD Standard du 27/11 affiche un tiret pour le cache. Tarif en vigueur non publié sur cette grille ; pas de date de modification établie [Mistral] Modèles : Small 4, Ministral 3 (3B/8B/14B) et Codestral."],
 ["GPT-5.6 Sol — échéance", "OpenAI — la page pricing relue le 15/11 indique une promotion $4/$20 jusqu’au 30/11/2026, et non plus « au moins jusqu’au 21/11 »."],
@@ -745,7 +599,7 @@ function render(){
     const note=r.note?` <span class="note-ic" title="${r.note.replace(/"/g,"&quot;")}">ⓘ</span>`:"";
     return `<tr>
       <td><span class="mdl">${r.model}</span>${bd}${note}<span class="prov">${r.prov}</span></td>
-      <td class="tc">${r.t?`<span class="tier t${r.t[0]}" title="${r.t[2]?r.t[2].replace(/"/g,"&quot;"):"LLM Stats Score au 13/11/2026"}">T${r.t[0]}</span><span class="tier-sc">${r.t[1].toFixed(1).replace(".",",")}${r.t[2]?"*":""}</span>`:`<span class="tier-sc">—</span>`}</td>
+      <td class="tc">${r.t?`<span class="tier t${r.t[0]}" title="${r.t[2]?r.t[2].replace(/"/g,"&quot;"):"LLM Stats Score au 28/11/2026"}">T${r.t[0]}</span><span class="tier-sc">${r.t[1].toFixed(1).replace(".",",")}${r.t[2]?"*":""}</span>`:`<span class="tier-sc">—</span>`}</td>
       <td class="num">${r.free?"gratuit":fmt(r.input)}</td>
       <td class="num">${r.free?"gratuit":fmt(r.output)}</td>
       <td class="num">${fmt(r.cache)}</td>
