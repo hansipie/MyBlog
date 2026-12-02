@@ -1,7 +1,11 @@
+{{- /* La première image du contenu est souvent l'élément LCP : chargement immédiat et prioritaire. */ -}}
+{{- $first := eq .Ordinal 0 -}}
 {{- partial "responsive-image.html" (dict
   "page" .Page
   "src" .Destination
   "alt" .Text
   "title" .Title
   "sizes" "(max-width: 760px) 100vw, 760px"
+  "loading" (cond $first "eager" "lazy")
+  "fetchpriority" (cond $first "high" "auto")
 ) -}}
