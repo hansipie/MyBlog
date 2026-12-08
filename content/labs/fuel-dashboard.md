@@ -8,6 +8,6 @@ categories: [data]
 params:
   status: running
   statusLabel: SNAPSHOT
-  updated: "15 novembre 2026"
+  updated: "8 décembre 2026"
   sources: 2
 ---
